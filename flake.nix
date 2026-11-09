@@ -89,6 +89,9 @@
             python3 gen.py cmapinpau > cmapinpau.json
             python3 cmapinpau.py < cmapinpau.json > cmapinpau.dot
 
+            # Generate timsaxu instance.
+            python3 gen.py timsaxu > timsaxu.json
+
             mdbook build
 
             pushd mm/
@@ -103,7 +106,7 @@
             mkdir -p $out/share/
             cp -r mm/* $out/share/
             cp -r book/* $out/share/
-            cp cmapinpau.json $out/share/
+            cp {cmapinpau,timsaxu}.json $out/share/
           '';
         };
       in {

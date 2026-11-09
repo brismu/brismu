@@ -2,12 +2,15 @@ from collections import Counter
 from itertools import chain
 import json, re, sys
 
-LERFU = r"[aeioubcdfg'klmnprstvxyz.]"
+C = r"[bcdfgjklmnprstvxz]"
+V = r"[aeiou]"
+LERFU = r"[aeioubcdfg'jklmnprstvxyz.]"
 VALSI = rf"{LERFU}+"
 JUFRA = rf"(\s*{VALSI})+"
 DF = re.compile(rf"df-({VALSI})(-{VALSI})*")
-KOhA = re.compile(r"ko'[aeiou]")
-SELBRI = re.compile(rf"{LERFU}+[aeiou]")
+KOhA = re.compile(rf"ko'{V}")
+SELBRI = re.compile(rf"{LERFU}+{V}")
+CMAVO = re.compile(rf"(\.?([iu]|{C})?{V}('{V})*)+")
 SE = re.compile(r"[stvx]e")
 
 with open("gen-valsi-class.json") as handle: vc = json.load(handle)
@@ -171,6 +174,14 @@ elif cmd == "vlaste":
         if v[0] != "go": continue
         j1, j2 = crack(v)
         print(k, "|", "~df-" + unapos(k), "|", " ".join(map(vlaste, j1)), "|", " ".join(map(vlaste, j2)))
+elif cmd == "timsaxu":
+    valsi = [{
+        "klesi": "cmavo" if CMAVO.fullmatch(k) else "selbri",
+        "valsi": k,
+        "velcki": " ".join(map(vlaste, v)),
+        "xelfanva": [],
+    } for k, v in dfs.items() if v[0] == "go"]
+    print(json.dumps({"cmene": "brismu", "valsi": valsi}))
 elif cmd == "dependencies":
     mvs = set(fs)
     print("digraph {")
